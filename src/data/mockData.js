@@ -1,0 +1,98 @@
+export const mockRestaurant = {
+    logo: 'https://placehold.co/120x60?text=Logo',
+    couleurPrincipale: '#e63946',
+    nomRestaurant: 'Le Bistrot',
+    slogan: 'Cuisine faite maison depuis 1990',
+    heroImage: 'https://tse1.mm.bing.net/th/id/OIP.c3dALWFX0PDuIdnq1mxrnAAAAA?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3',
+    menu: [
+        { id: 1, nom: 'Poulet DG', prix: '8 500 FCFA', image: 'https://cdn.africanvibes.com/wp-content/uploads/2024/11/09174834/Cameroonian-Poulet-DG-750x422.png' },
+        { id: 2, nom: 'Ndolé crevettes', prix: '7 000 FCFA', image: './ndole.jpg' },
+        { id: 3, nom: 'Eru poisson', prix: '6 500 FCFA', image: './eru.jpg' },
+    ],
+    telephone: '+237 699 000 000',
+    adresse: 'Yaoundé, Bastos',
+}
+export const mockAlimentation = {
+    logo: 'https://placehold.co/120x60?text=Logo',
+    couleurPrincipale: '#5a9e1a',
+    nomRestaurant: 'Gren Market',
+    nomSite: 'Gren Market',
+    slogan: '',
+    heroImage: 'https://media.istockphoto.com/id/855021770/pt/foto/composition-with-variety-of-raw-organic-vegetables-and-fruits.jpg?s=170667a&w=0&k=20&c=KonXzHhviJmBTP63GRXeZZBGl2gKVGaYgoHGfkJghU0=',
+    heroTitre: 'Produits Frais &\nÉco Farming',
+    heroDesc: 'Des produits locaux, frais et biologiques livrés directement chez vous.',
+    categories: [
+        { nom: 'Légumes', icone: '🥦', count: 24 },
+        { nom: 'Fruits', icone: '🍎', count: 18 },
+        { nom: 'Céréales', icone: '🌾', count: 12 },
+        { nom: 'Viandes', icone: '🥩', count: 9 },
+        { nom: 'Produits laitiers', icone: '🧀', count: 15 },
+        { nom: 'Boissons', icone: '🥤', count: 10 },
+    ],
+    produits: [
+        { id: 1, nom: 'Tomates bio', categorie: 'Légumes', prix: '1 500 FCFA', note: 5, avis: 42, badge: 'BIO', image: 'https://tse3.mm.bing.net/th/id/OIP.FseUD48Z-OcjGt-uixcx1wHaE7?cb=thfvnext&w=1100&h=733&rs=1&pid=ImgDetMain&o=7&rm=3', bgColor: '#ffe0c0' },
+        { id: 2, nom: 'Bananes plantain', categorie: 'Fruits', prix: '800 FCFA', note: 4, avis: 28, badge: null, image: 'https://www.thearches.co.uk/wp-content/uploads/An-A-Z-List-Of-Many-Fruit-Varieties.jpg', bgColor: '#fff9c0' },
+        { id: 3, nom: 'Maïs local', categorie: 'Céréales', prix: '600 FCFA', note: 4, avis: 15, badge: 'BIO', image: 'https://th.bing.com/th/id/R.6b621e253831ffdec372202a85182f49?rik=lOJL0RCfM7z55A&pid=ImgRaw&r=0', bgColor: '#e8f4dc' },
+        { id: 4, nom: 'Avocat frais', categorie: 'Fruits', prix: '1 200 FCFA', note: 5, avis: 63, badge: 'PROMO', prixAncien: '1 800 FCFA', image: 'https://tse1.mm.bing.net/th/id/OIP.SHCh-xiNLvMFUzYY85tGmwHaHa?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3', bgColor: '#c8e6a0' },
+        { id: 5, nom: 'Gingembre', categorie: 'Légumes', prix: '500 FCFA', note: 4, avis: 19, badge: 'BIO', image: 'https://tse3.mm.bing.net/th/id/OIP.VPJOxGcs5J66_D2_tmhO0AHaGR?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3', bgColor: '#f5e6c8' },
+        { id: 6, nom: 'Riz local', categorie: 'Céréales', prix: '2 000 FCFA', note: 4, avis: 37, badge: null, image: 'https://tse1.mm.bing.net/th/id/OIP.iZHm-1JBklGU7mkVRs2hZQHaHa?cb=thfvnext&w=564&h=564&rs=1&pid=ImgDetMain&o=7&rm=3', bgColor: '#f0f0f0' },
+        { id: 7, nom: 'Mangues', categorie: 'Fruits', prix: '1 000 FCFA', note: 5, avis: 51, badge: 'BIO', image: 'https://tse3.mm.bing.net/th/id/OIP.Rp4HPfQ2h83hy83-7FmtawHaEK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3', bgColor: '#ffe0c0' },
+        { id: 8, nom: 'Haricots verts', categorie: 'Légumes', prix: '900 FCFA', note: 3, avis: 11, badge: null, image: 'https://tse1.explicit.bing.net/th/id/OIP.TcU5UwFtT6cV58gXMOuU4QHaEK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3', bgColor: '#e8f4dc' },
+    ],
+    stats: [
+        { valeur: '200+', label: 'Agriculteurs partenaires' },
+        { valeur: '15 ans', label: "D'expérience" },
+        { valeur: '5 000+', label: 'Clients satisfaits' },
+    ],
+    temoignages: [
+        { nom: 'Marie Ngono', role: 'Cliente fidèle', note: 5, texte: 'Des produits toujours frais et de qualité. Je commande chaque semaine !' },
+        { nom: 'Paul Atangana', role: 'Chef cuisinier', note: 5, texte: 'Les légumes bio de Gren Market ont transformé ma cuisine. Qualité irréprochable.' },
+        { nom: 'Sophie Mvondo', role: 'Nutritionniste', note: 4, texte: 'Je recommande à tous mes patients. Des produits sains, locaux et abordables.' },
+    ],
+    articles: [
+        { titre: 'Comment choisir ses légumes bio ?', image: 'https://th.bing.com/th/id/R.3dbb2c6c2017e9b3eb7f574ae9e97580?rik=7HH48n6JwWeEhA&riu=http%3a%2f%2fpaniersbiosaguenay.com%2fwp-content%2fuploads%2f2014%2f02%2fDSC_1334-e1394647513180.jpg&ehk=8T3ESkd3x2E%2blvDPUkj22F3XN6DFkdc8GY7CALWja6Y%3d&risl=&pid=ImgRaw&r=0',tag: 'Conseils', tagColor: '#5a9e1a', date: '12 Avr 2026', auteur: 'Equipe Gren', extrait: 'Quelques astuces pour bien sélectionner vos légumes au marché ou en ligne.' },
+        { titre: 'Les bienfaits du maïs local',image:'https://i.pinimg.com/originals/c7/f1/a7/c7f1a7ec3a52e2d37ab60a4e4a724e3b.jpg', tag: 'Nutrition', tagColor: '#f5a623', date: '05 Avr 2026', auteur: 'Dr. Nkomo', extrait: 'Le maïs camerounais est riche en fibres et en nutriments essentiels.' },
+        { titre: 'Agriculture durable au Cameroun', image: 'https://www.hangar-agricole.fr/wp-content/uploads/2025/03/infrastructures-durables-en-agriculture.jpg',tag: 'Actualité', tagColor: '#3d7010', date: '28 Mar 2026', auteur: 'Equipe Gren', extrait: 'Zoom sur les initiatives locales qui transforment le secteur agricole.' },
+    ],
+    telephone: '+237 699 111 222',
+    adresse: 'Yaoundé, Marché Mfoundi',
+}
+export const mockRestaurant1 = {
+    logo: 'https://placehold.co/120x60?text=Logo',
+    couleurPrincipale: '#FF3B00',
+    nomRestaurant: 'BurgerStreet',
+    slogan: 'Vite. Bon. Chaud.',
+    heroTitre: null,
+    heroDesc: 'Burgers, tacos, kebabs — livrés en 20 min chrono. Frais, copieux, explosifs de goût.',
+    heroImage: null,
+    telephone: '+237 699 000 000',
+    adresse: 'Yaoundé, Nlongkak',
+    menu: [
+        { id: 1, nom: 'Big Burger', categorie: 'Burgers', prix: '3 500 FCFA',  badge: 'BEST', desc: 'Double steak, cheddar fondu, sauce maison' },
+        { id: 2, nom: 'Tacos Mexicain', categorie: 'Tacos', prix: '2 800 FCFA',  badge: null, desc: 'Poulet grillé, guacamole, pico de gallo' },
+        { id: 3, nom: 'Chicken Burger', categorie: 'Burgers', prix: '3 000 FCFA',  badge: 'PROMO', prixAncien: '3 800 FCFA', desc: 'Poulet croustillant, salade, mayo' },
+        { id: 4, nom: 'Coca-Cola', categorie: 'Boissons', prix: '800 FCFA',  badge: null, desc: '33cl bien frais' },
+        { id: 5, nom: 'Cheese Tacos', categorie: 'Tacos', prix: '3 200 FCFA',  badge: null, desc: 'Bœuf haché, fromage fondu, oignons' },
+        { id: 6, nom: 'Brownie', categorie: 'Desserts', prix: '1 200 FCFA',  badge: null, desc: 'Fondant au chocolat, boule de glace' },
+        { id: 7, nom: 'Smash Burger', categorie: 'Burgers', prix: '4 000 FCFA',  badge: 'NEW', desc: 'Galette écrasée, oignons caramélisés' },
+        { id: 8, nom: 'Jus de Bissap', categorie: 'Boissons', prix: '700 FCFA', badge: null, desc: 'Frais et naturel, fait maison' },
+    ],
+    offres: [
+        { emoji: '', titre: 'Combo Classique', desc: 'Burger + frites + boisson', prix: '4 500 FCFA', prixAncien: '6 500 FCFA', reduction: '-30%' },
+        { emoji: '', titre: 'Duo Tacos', desc: '2 tacos + boisson au choix', prix: '3 800 FCFA', prixAncien: '5 000 FCFA', reduction: '-24%' },
+        { emoji: '', titre: 'Box Poulet', desc: '4 pièces poulet + frites + sauce', prix: '5 200 FCFA', prixAncien: '7 000 FCFA', reduction: '-26%' },
+    ],
+    avis: [
+        { nom: 'Kevin M.', note: 5, texte: 'Le meilleur burger de Yaoundé ! Livraison ultra rapide et toujours chaud.' },
+        { nom: 'Sandra T.', note: 5, texte: 'Les tacos sont incroyables, généreux et délicieux. Je commande chaque semaine !' },
+        { nom: 'Patrick N.', note: 4, texte: 'Super qualité, bon rapport qualité-prix. La box poulet est mon préféré.' },
+    ],
+}
+
+export const mockShopping = {
+    logo: 'https://placehold.co/120x60?text=Logo',
+    couleurPrincipale: '#FF3B00',
+    nomShopping: 'BurgerStreet',
+    slogan: 'Vite. Bon. Chaud.',
+    heroTitre: null,
+}

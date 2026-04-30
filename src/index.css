@@ -1,0 +1,123 @@
+/* =========================
+   RESET GLOBAL
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+/* ROOT */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   ALIGNEMENT GLOBAL FIX (IMPORTANT)
+   👉 même marge partout
+========================= */
+
+:root {
+  --side-padding: 32px; /* 🔥 ajusté pour être net */
+}
+
+/* =========================
+   CONTAINER GLOBAL
+========================= */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--side-padding);
+}
+
+/* =========================
+   SECTIONS UNIFORMES
+   👉 IMPORTANT pour alignement header
+========================= */
+
+section,
+div.section {
+  padding-left: var(--side-padding);
+  padding-right: var(--side-padding);
+}
+
+/* =========================
+   TYPO
+========================= */
+
+h1, h2, h3, h4 {
+  color: #111;
+}
+
+p {
+  color: #555;
+  line-height: 1.5;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   FLEX HELPERS
+========================= */
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.space-between {
+  justify-content: space-between;
+}
+
+/* =========================
+   NAV FIX ALIGNÉ HEADER
+========================= */
+
+nav {
+  padding-left: var(--side-padding);
+  padding-right: var(--side-padding);
+}
+
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  :root {
+    --side-padding: 16px; /* mobile propre */
+  }
+
+  nav ul {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
