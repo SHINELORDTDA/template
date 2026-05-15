@@ -1,131 +1,534 @@
-export default function Footer({ data }) {
+import {
+    FaFacebookF,
+    FaInstagram,
+    FaTwitter,
+    FaLinkedinIn
+} from "react-icons/fa"
+
+import {
+    FiMapPin,
+    FiPhone,
+    FiMail,
+    FiClock
+} from "react-icons/fi"
+
+const MAX_WIDTH = '1160px'
+
+export default function Footer({ data = {} }) {
+
+    const primary = data.couleurPrincipale || '#A81F1F'
+
+    const socialIcons = [
+        { icon: <FaFacebookF />, key: 'fb' },
+        { icon: <FaInstagram />, key: 'ig' },
+        { icon: <FaTwitter />, key: 'tw' },
+        { icon: <FaLinkedinIn />, key: 'in' },
+    ]
+
+    const contacts = [
+        {
+            icon: <FiMapPin />,
+            text: data.adresse || 'Bastos, Yaoundé, Cameroun'
+        },
+        {
+            icon: <FiPhone />,
+            text: data.telephone || '+237 6 55 00 11 22'
+        },
+        {
+            icon: <FiMail />,
+            text: data.email || 'hello@foodhaven.cm'
+        },
+        {
+            icon: <FiClock />,
+            text: 'Lun – Dim : 11h – 23h'
+        },
+    ]
+
     return (
-        <footer id="footer" style={{
-            background: '#1A0A00',
-            fontFamily: "'DM Sans', sans-serif",
-            padding: '48px 48px 0'
-        }}>
-            <div style={{
-                display: 'grid',
-                gridTemplateColumns: '1.5fr 1fr 1fr 1fr',
-                gap: 40,
-                paddingBottom: 40,
-                borderBottom: '1px solid rgba(255,255,255,0.1)'
-            }}>
-                {/* Marque */}
-                <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                        {data.logo ? (
-                            <img src={data.logo} alt="logo" style={{ height: 40, borderRadius: '50%' }} />
-                        ) : (
-                            <div style={{
-                                width: 40, height: 40, background: '#F5A623', borderRadius: '50%',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontFamily: "'Playfair Display', serif", fontSize: 18, fontWeight: 700, color: '#1A0A00'
-                            }}>
-                                {data.nomRestaurant?.charAt(0) || 'F'}
+        <>
+            <footer
+                id="contact"
+                className="footer"
+            >
+
+                <div className="footerContainer">
+
+                    {/* TOP */}
+                    <div className="footerGrid">
+
+                        {/* BRAND */}
+                        <div className="footerBrand">
+
+                            <div className="logoRow">
+
+                                {data.logo ? (
+
+                                    <img
+                                        src={data.logo}
+                                        alt="logo"
+                                        className="footerLogo"
+                                    />
+
+                                ) : (
+
+                                    <div className="logoFallback">
+                                        {data.nomRestaurant?.charAt(0) || 'F'}
+                                    </div>
+
+                                )}
+
+                                <span className="brandName">
+                                    {data.nomRestaurant || 'FoodStore'}
+                                </span>
+
                             </div>
-                        )}
-                        <span style={{
-                            color: 'white', fontFamily: "'Playfair Display', serif", fontSize: 16, fontWeight: 700
-                        }}>{data.nomRestaurant}</span>
-                    </div>
-                    <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, lineHeight: 1.7, maxWidth: 240 }}>
-                        Des saveurs authentiques préparées avec passion. Votre bonheur gustatif, notre mission.
-                    </p>
-                    <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-                        {['f', 'in', 'tw', 'ig'].map(s => (
-                            <div key={s} style={{
-                                width: 34, height: 34, borderRadius: 8,
-                                background: 'rgba(255,255,255,0.08)',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                color: 'rgba(255,255,255,0.6)', fontSize: 13, cursor: 'pointer',
-                                transition: 'background 0.2s', fontWeight: 600
-                            }}
-                                 onMouseEnter={e => e.currentTarget.style.background = data.couleurPrincipale || '#D42B2B'}
-                                 onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
-                            >{s}</div>
-                        ))}
-                    </div>
-                </div>
 
-                {/* Liens rapides */}
-                <div>
-                    <h4 style={{ color: 'white', fontSize: 14, fontWeight: 600, marginBottom: 16 }}>Liens rapides</h4>
-                    <ul style={{ listStyle: 'none', padding: 0 }}>
-                        {['Accueil', 'Menu complet', 'À propos', 'Blog', 'Contact'].map(link => (
-                            <li key={link} style={{ marginBottom: 10 }}>
-                                <a href="#" style={{
-                                    color: 'rgba(255,255,255,0.5)', textDecoration: 'none',
-                                    fontSize: 13, transition: 'color 0.2s'
-                                }}
-                                   onMouseEnter={e => e.target.style.color = '#FFD166'}
-                                   onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.5)'}
-                                >{link}</a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                            <p className="footerText">
+                                Des saveurs authentiques préparées avec passion.
+                                Votre bonheur gustatif, notre mission.
+                            </p>
 
-                {/* Services */}
-                <div>
-                    <h4 style={{ color: 'white', fontSize: 14, fontWeight: 600, marginBottom: 16 }}>Services</h4>
-                    <ul style={{ listStyle: 'none', padding: 0 }}>
-                        {['Livraison à domicile', 'À emporter', 'Réservation', 'Traiteur', 'Programme fidélité'].map(s => (
-                            <li key={s} style={{ marginBottom: 10 }}>
-                                <a href="#" style={{
-                                    color: 'rgba(255,255,255,0.5)', textDecoration: 'none',
-                                    fontSize: 13, transition: 'color 0.2s'
-                                }}
-                                   onMouseEnter={e => e.target.style.color = '#FFD166'}
-                                   onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.5)'}
-                                >{s}</a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                            {/* SOCIALS */}
+                            <div className="socials">
 
-                {/* Contact */}
-                <div>
-                    <h4 style={{ color: 'white', fontSize: 14, fontWeight: 600, marginBottom: 16 }}>Contact</h4>
-                    {[
-                        { icon: '📍', text: data.adresse || '23 Rue de la Paix, Paris' },
-                        { icon: '📞', text: data.telephone || '+33 1 23 45 67 89' },
-                        { icon: '✉️', text: data.email || 'contact@restaurant.fr' },
-                        { icon: '🕐', text: 'Lun–Dim : 11h–23h' },
-                    ].map(({ icon, text }) => (
-                        <div key={text} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 12 }}>
-                            <div style={{
-                                width: 28, height: 28, background: 'rgba(245,166,35,0.15)',
-                                borderRadius: 6, display: 'flex', alignItems: 'center',
-                                justifyContent: 'center', fontSize: 13, flexShrink: 0, marginTop: 1
-                            }}>{icon}</div>
-                            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.55)', lineHeight: 1.6 }}>{text}</span>
+                                {socialIcons.map((s, i) => (
+
+                                    <div
+                                        key={i}
+                                        className="socialBox"
+                                    >
+                                        {s.icon}
+                                    </div>
+
+                                ))}
+
+                            </div>
+
                         </div>
-                    ))}
-                </div>
-            </div>
 
-            {/* Bas footer */}
-            <div style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '20px 0'
-            }}>
-        <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)' }}>
-          © 2025 {data.nomRestaurant} — Tous droits réservés
-        </span>
-                <div style={{ display: 'flex', gap: 20 }}>
-                    {['Mentions légales', 'Confidentialité', 'CGV'].map(l => (
-                        <a key={l} href="#" style={{
-                            fontSize: 12, color: 'rgba(255,255,255,0.3)',
-                            textDecoration: 'none', transition: 'color 0.2s'
-                        }}
-                           onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.6)'}
-                           onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.3)'}
-                        >{l}</a>
-                    ))}
+                        {/* LINKS */}
+                        <div>
+
+                            <h4 className="footerTitle">
+                                Liens rapides
+                            </h4>
+
+                            <ul className="footerList">
+
+                                {[
+                                    'Accueil',
+                                    'Menu complet',
+                                    'À propos',
+                                    'Blog',
+                                    'Contact'
+                                ].map(link => (
+
+                                    <li key={link}>
+
+                                        <a
+                                            href="#"
+                                            className="footerLink"
+                                        >
+                                            {link}
+                                        </a>
+
+                                    </li>
+
+                                ))}
+
+                            </ul>
+
+                        </div>
+
+                        {/* SERVICES */}
+                        <div>
+
+                            <h4 className="footerTitle">
+                                Services
+                            </h4>
+
+                            <ul className="footerList">
+
+                                {[
+                                    'Livraison',
+                                    'À emporter',
+                                    'Réservation',
+                                    'Traiteur',
+                                    'Fidélité'
+                                ].map(service => (
+
+                                    <li key={service}>
+
+                                        <a
+                                            href="#"
+                                            className="footerLink"
+                                        >
+                                            {service}
+                                        </a>
+
+                                    </li>
+
+                                ))}
+
+                            </ul>
+
+                        </div>
+
+                        {/* CONTACT */}
+                        <div>
+
+                            <h4 className="footerTitle">
+                                Contact
+                            </h4>
+
+                            <div className="contactList">
+
+                                {contacts.map((c, i) => (
+
+                                    <div
+                                        key={i}
+                                        className="contactItem"
+                                    >
+
+                                        <div className="contactIcon">
+                                            {c.icon}
+                                        </div>
+
+                                        <span className="contactText">
+                                            {c.text}
+                                        </span>
+
+                                    </div>
+
+                                ))}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {/* BOTTOM */}
+                    <div className="footerBottom">
+
+                        <span className="copyright">
+                            © 2025 {data.nomRestaurant || 'FoodStore'} —
+                            Tous droits réservés
+                        </span>
+
+                        <div className="bottomLinks">
+
+                            {[
+                                'Mentions légales',
+                                'Confidentialité',
+                                'CGV'
+                            ].map(link => (
+
+                                <a
+                                    key={link}
+                                    href="#"
+                                    className="bottomLink"
+                                >
+                                    {link}
+                                </a>
+
+                            ))}
+
+                        </div>
+
+                    </div>
+
                 </div>
-            </div>
-        </footer>
+
+            </footer>
+
+            {/* CSS */}
+            <style>{`
+
+                *{
+                    box-sizing:border-box;
+                }
+
+                .footer{
+                    background:#1A0A00;
+                    padding:70px 0 0;
+                    font-family:'DM Sans', sans-serif;
+                    overflow:hidden;
+                }
+
+                .footerContainer{
+                    max-width:${MAX_WIDTH};
+                    margin:0 auto;
+                    padding:0 24px;
+                }
+
+                /* GRID */
+                .footerGrid{
+                    display:grid;
+                    grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+                    gap:40px;
+                    padding-bottom:45px;
+                    border-bottom:1px solid rgba(255,255,255,.08);
+                }
+
+                /* BRAND */
+                .footerBrand{
+                    min-width:0;
+                }
+
+                .logoRow{
+                    display:flex;
+                    align-items:center;
+                    gap:12px;
+                    margin-bottom:18px;
+                }
+
+                .footerLogo{
+                    width:44px;
+                    height:44px;
+                    border-radius:50%;
+                    object-fit:cover;
+                    flex-shrink:0;
+                }
+
+                .logoFallback{
+                    width:44px;
+                    height:44px;
+                    border-radius:50%;
+                    background:#F5A623;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    color:#1A0A00;
+                    font-weight:700;
+                    font-size:18px;
+                    font-family:'Playfair Display', serif;
+                    flex-shrink:0;
+                }
+
+                .brandName{
+                    color:white;
+                    font-size:20px;
+                    font-weight:700;
+                    font-family:'Playfair Display', serif;
+
+                    white-space:nowrap;
+                    overflow:hidden;
+                    text-overflow:ellipsis;
+                }
+
+                .footerText{
+                    color:rgba(255,255,255,.48);
+                    font-size:14px;
+                    line-height:1.8;
+                    max-width:300px;
+                    margin:0 0 24px;
+                }
+
+                /* SOCIALS */
+                .socials{
+                    display:flex;
+                    gap:10px;
+                    flex-wrap:wrap;
+                }
+
+                .socialBox{
+                    width:40px;
+                    height:40px;
+                    border-radius:12px;
+                    background:rgba(255,255,255,.08);
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    color:rgba(255,255,255,.75);
+                    cursor:pointer;
+                    transition:.25s;
+                    font-size:15px;
+                }
+
+                .socialBox:hover{
+                    background:${primary};
+                    color:white;
+                    transform:translateY(-3px);
+                }
+
+                /* TITLES */
+                .footerTitle{
+                    color:white;
+                    font-size:15px;
+                    font-weight:700;
+                    margin:0 0 20px;
+                }
+
+                /* LINKS */
+                .footerList{
+                    list-style:none;
+                    padding:0;
+                    margin:0;
+                    display:flex;
+                    flex-direction:column;
+                    gap:14px;
+                }
+
+                .footerLink{
+                    color:rgba(255,255,255,.5);
+                    text-decoration:none;
+                    font-size:14px;
+                    transition:.2s;
+                }
+
+                .footerLink:hover{
+                    color:#FFD166;
+                    padding-left:4px;
+                }
+
+                /* CONTACT */
+                .contactList{
+                    display:flex;
+                    flex-direction:column;
+                    gap:14px;
+                }
+
+                .contactItem{
+                    display:flex;
+                    gap:12px;
+                    align-items:flex-start;
+                }
+
+                .contactIcon{
+                    width:34px;
+                    height:34px;
+                    border-radius:10px;
+                    background:rgba(245,166,35,.12);
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    color:#F5A623;
+                    flex-shrink:0;
+                    font-size:15px;
+                }
+
+                .contactText{
+                    color:rgba(255,255,255,.55);
+                    font-size:13px;
+                    line-height:1.7;
+                    word-break:break-word;
+                }
+
+                /* BOTTOM */
+                .footerBottom{
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:20px;
+                    padding:22px 0;
+                    flex-wrap:wrap;
+                }
+
+                .copyright{
+                    color:rgba(255,255,255,.28);
+                    font-size:12px;
+                }
+
+                .bottomLinks{
+                    display:flex;
+                    align-items:center;
+                    gap:20px;
+                    flex-wrap:wrap;
+                }
+
+                .bottomLink{
+                    color:rgba(255,255,255,.28);
+                    text-decoration:none;
+                    font-size:12px;
+                    transition:.2s;
+                }
+
+                .bottomLink:hover{
+                    color:rgba(255,255,255,.6);
+                }
+
+                /* TABLET */
+                @media(max-width:950px){
+
+                    .footerGrid{
+                        grid-template-columns:1fr 1fr;
+                        gap:34px;
+                    }
+
+                }
+
+                /* MOBILE */
+                @media(max-width:640px){
+
+                    .footer{
+                        padding-top:50px;
+                    }
+
+                    .footerContainer{
+                        padding:0 16px;
+                    }
+
+                    .footerGrid{
+                        grid-template-columns:1fr;
+                        gap:30px;
+                    }
+
+                    .brandName{
+                        font-size:18px;
+                    }
+
+                    .footerText{
+                        max-width:100%;
+                        font-size:13px;
+                    }
+
+                    .footerBottom{
+                        flex-direction:column;
+                        align-items:flex-start;
+                        gap:12px;
+                    }
+
+                    .bottomLinks{
+                        gap:14px;
+                    }
+
+                }
+
+                /* SMALL MOBILE */
+                @media(max-width:430px){
+
+                    .footerContainer{
+                        padding:0 12px;
+                    }
+
+                    .brandName{
+                        max-width:180px;
+                    }
+
+                    .socialBox{
+                        width:36px;
+                        height:36px;
+                        border-radius:10px;
+                    }
+
+                    .contactIcon{
+                        width:30px;
+                        height:30px;
+                        border-radius:8px;
+                    }
+
+                    .footerTitle{
+                        font-size:14px;
+                    }
+
+                    .footerLink{
+                        font-size:13px;
+                    }
+
+                }
+
+            `}</style>
+        </>
     )
 }

@@ -10,10 +10,25 @@ function Index({ data }) {
 
     return (
         <div>
-            <Header data={d} />
-            <Hero data={d} />
-            <Menu data={d} />
-            <Footer data={d} />
+
+            {/* IMPORTANT : ces ids doivent exister */}
+            <section id="accueil">
+                <Header data={d} />
+                <Hero data={d} />
+            </section>
+
+            <section id="produits">
+                <Menu data={d} />
+            </section>
+
+            <section id="apropos">
+                {/* si tu as un composant À propos */}
+            </section>
+
+            <section id="contact">
+                <Footer data={d} />
+            </section>
+
         </div>
     )
 }

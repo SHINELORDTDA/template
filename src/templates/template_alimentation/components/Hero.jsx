@@ -1,270 +1,233 @@
-export default function Hero({ data }) {
+import { useEffect, useState } from "react"
+import { FaTruck } from "react-icons/fa"
+import { GiPlantSeed } from "react-icons/gi"
+import { MdOutlineLoop } from "react-icons/md"
+
+export default function Hero({ data = {} }) {
+
+    const [isTablet, setIsTablet] = useState(false)
+
+    useEffect(() => {
+        const check = () => setIsTablet(window.innerWidth <= 768)
+        check()
+        window.addEventListener("resize", check)
+        return () => window.removeEventListener("resize", check)
+    }, [])
+
+    const CONTAINER = {
+        maxWidth: 1200,
+        margin: "0 auto",
+        padding: "0 16px",
+        width: "100%",
+        boxSizing: "border-box",
+    }
+
     return (
-        <>
-            {/* HERO */}
-            <section id="accueil" style={{
-                position: 'relative',
-                height: 460,
-                overflow: 'hidden',
-                background: '#1a2e0a',
-                fontFamily: "'Nunito', sans-serif",
-            }}>
+        <div>
 
-                {data.heroImage ? (
-                    <img
-                        src={data.heroImage}
-                        alt="hero"
-                        style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            opacity: 0.6,
-                            display: 'block'
-                        }}
-                    />
-                ) : (
-                    <div style={{
-                        width: '100%',
-                        height: '100%',
-                        background: 'linear-gradient(135deg,#1a3a08 0%,#2d5a12 40%,#4a3000 100%)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: 120
-                    }}>
-                        🌾
-                    </div>
-                )}
+            {/* ── HERO ── */}
+            <div style={s.hero}>
+                <img
+                    src={data.heroImage || "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=1400&q=80"}
+                    alt="hero"
+                    style={s.img}
+                />
+                <div style={s.overlay} />
 
-                {/* CONTAINER PRO */}
-                <div style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    width: '100%',
-                    maxWidth: 1200,
-                    padding: '0 20px',
-                    zIndex: 2,
-                }}>
-
-                    <div style={{ maxWidth: 520 }}>
-
-                        <p style={{
-                            color: '#f5c518',
-                            fontSize: 12,
-                            fontWeight: 700,
-                            letterSpacing: 2,
-                            textTransform: 'uppercase',
-                            marginBottom: 10
-                        }}>
-                            🌱 Bienvenue sur {data.nomSite}
-                        </p>
-
-                        <h1 style={{
-                            fontFamily: "'Merriweather', serif",
-                            fontSize: 46,
-                            color: 'white',
-                            lineHeight: 1.15,
-                            marginBottom: 14,
-                            whiteSpace: 'pre-line'
-                        }}>
-                            {data.heroTitre || 'Agriculture &\nÉco Farming'}
-                        </h1>
-
-                        <p style={{
-                            color: 'rgba(255,255,255,0.75)',
-                            fontSize: 14,
-                            lineHeight: 1.7,
-                            marginBottom: 28
-                        }}>
-                            {data.heroDesc}
-                        </p>
-
-                        <div style={{ display: 'flex', gap: 12 }}>
-                            <button style={{
-                                background: 'white',
-                                color: '#3d7010',
-                                padding: '12px 26px',
-                                borderRadius: 6,
-                                fontWeight: 700,
-                                fontSize: 14,
-                                border: 'none',
-                                cursor: 'pointer'
-                            }}>
-                                Découvrir plus
-                            </button>
-
-                            <button style={{
-                                background: 'transparent',
-                                color: 'white',
-                                padding: '12px 26px',
-                                borderRadius: 6,
-                                fontWeight: 700,
-                                fontSize: 14,
-                                border: '2px solid rgba(255,255,255,0.5)',
-                                cursor: 'pointer'
-                            }}>
-                                Notre boutique
-                            </button>
+                <div style={s.contentWrap}>
+                    <div style={{ ...CONTAINER, position: "relative" }}>
+                        <div style={s.content}>
+                            <div style={s.badge}>
+                                🌿 Bienvenue sur Gren Market
+                            </div>
+                            <h1 style={s.title}>
+                                Produits Frais &amp;<br />Éco Farming
+                            </h1>
+                            <p style={s.desc}>
+                                Des produits locaux, frais et biologiques livrés directement chez vous.
+                            </p>
+                            <div style={s.btns}>
+                                <button style={s.btnW}>Découvrir plus</button>
+                                <button style={s.btnO}>Notre boutique</button>
+                            </div>
                         </div>
-
                     </div>
                 </div>
 
-                {/* FLÈCHES */}
-                <div style={{
-                    position: 'absolute',
-                    right: 40,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 10,
-                    zIndex: 2,
-                }}>
-                    {['←', '→'].map(a => (
-                        <div key={a} style={{
-                            width: 38,
-                            height: 38,
-                            borderRadius: '50%',
-                            background: 'rgba(255,255,255,0.2)',
-                            border: '1px solid rgba(255,255,255,0.4)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: 'white',
-                            cursor: 'pointer'
-                        }}>
-                            {a}
+                {/* Flèches */}
+                <div style={s.arrows}>
+                    <button style={s.arrow}>‹</button>
+                    <button style={s.arrow}>›</button>
+                </div>
+            </div>
+
+            {/* ── BARRE VERTE ── */}
+            <div style={s.bar}>
+                <div style={{ ...CONTAINER, display: "flex" }}>
+                    {[
+                        { icon: <FaTruck size={20} color="#fff" />,       titre: "Livraison gratuite", sub: "Dès 25 000 FCFA" },
+                        { icon: <GiPlantSeed size={20} color="#fff" />,   titre: "100% Biologique",    sub: "Certifié durable" },
+                        { icon: <MdOutlineLoop size={20} color="#fff" />, titre: "Retour facile",      sub: "Sous 7 jours"     },
+                    ].map((item, i, arr) => (
+                        <div
+                            key={i}
+                            style={{
+                                ...s.barItem,
+                                borderRight: i < arr.length - 1
+                                    ? "1px solid rgba(255,255,255,0.3)"
+                                    : "none",
+                            }}
+                        >
+                            {!isTablet && (
+                                <div style={s.barIcon}>{item.icon}</div>
+                            )}
+                            <div>
+                                <p style={s.barLabel}>{item.titre}</p>
+                                <p style={s.barSub}>{item.sub}</p>
+                            </div>
                         </div>
                     ))}
                 </div>
-            </section>
-
-            {/* FEATURES */}
-            <div style={{
-                background: '#5a9e1a',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3,1fr)',
-            }}>
-                {[
-                    { icon: '🚚', titre: 'Livraison gratuite', sub: 'Dès 25 000 FCFA' },
-                    { icon: '🌿', titre: '100% Biologique', sub: 'Certifié durable' },
-                    { icon: '🔄', titre: 'Retour facile', sub: 'Sous 7 jours' },
-                ].map((f, i) => (
-                    <div key={i} style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 14,
-                        padding: '18px 28px',
-                        borderRight: i < 2 ? '1px solid rgba(255,255,255,0.2)' : 'none'
-                    }}>
-                        <div style={{
-                            width: 42,
-                            height: 42,
-                            background: 'rgba(255,255,255,0.15)',
-                            borderRadius: 8,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}>
-                            {f.icon}
-                        </div>
-
-                        <div>
-                            <p style={{ color: 'white', fontWeight: 700, fontSize: 13 }}>{f.titre}</p>
-                            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>{f.sub}</p>
-                        </div>
-                    </div>
-                ))}
             </div>
 
-            {/* CATEGORIES PRO */}
-            <section style={{
-                padding: '70px 0',
-                background: 'white',
-                fontFamily: "'Nunito', sans-serif"
-            }}>
-                <div style={{
-                    maxWidth: 1200,
-                    margin: '0 auto',
-                    padding: '0 20px'
-                }}>
-
-                    <div style={{ textAlign: 'center', marginBottom: 40 }}>
-                        <p style={{
-                            color: '#5a9e1a',
-                            fontSize: 12,
-                            fontWeight: 700,
-                            letterSpacing: 2,
-                            textTransform: 'uppercase'
-                        }}>
-                            Nos catégories
-                        </p>
-
-                        <h2 style={{
-                            fontFamily: "'Merriweather', serif",
-                            fontSize: 34,
-                            color: '#4a2c0a'
-                        }}>
-                            Parcourez notre sélection
-                        </h2>
-                    </div>
-
-                    {/* GRID PRO */}
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-                        gap: 18
-                    }}>
-                        {data.categories.map((cat, i) => (
-                            <div key={cat.nom} style={{
-                                background: i === 0 ? '#5a9e1a' : '#eef4e6',
-                                borderRadius: 14,
-                                padding: '22px 10px',
-                                textAlign: 'center',
-                                cursor: 'pointer',
-                                transition: '.2s',
-                                border: '1px solid rgba(0,0,0,0.05)'
-                            }}>
-
-                                <div style={{ fontSize: 30, marginBottom: 8 }}>
-                                    {cat.icone}
-                                </div>
-
-                                <div style={{
-                                    fontSize: 12,
-                                    fontWeight: 700,
-                                    color: i === 0 ? 'white' : '#4a2c0a'
-                                }}>
-                                    {cat.nom}
-                                </div>
-
-                                <div style={{
-                                    fontSize: 11,
-                                    color: i === 0 ? 'rgba(255,255,255,0.7)' : '#6b7280'
-                                }}>
-                                    {cat.count} produits
-                                </div>
-
-                                {/* 🔥 petite barre style pro */}
-                                <div style={{
-                                    marginTop: 10,
-                                    height: 3,
-                                    width: 28,
-                                    borderRadius: 10,
-                                    background: i === 0 ? 'white' : '#5a9e1a',
-                                    marginLeft: 'auto',
-                                    marginRight: 'auto',
-                                    opacity: 0.7
-                                }} />
-                            </div>
-                        ))}
-                    </div>
-
-                </div>
-            </section>
-        </>
+        </div>
     )
+}
+
+const s = {
+
+    hero: {
+        position: "relative",
+        width: "100%",
+        height: "clamp(300px, 45vw, 500px)",
+        overflow: "hidden",
+    },
+    img: {
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "center",
+        display: "block",
+    },
+    overlay: {
+        position: "absolute",
+        inset: 0,
+        background: "linear-gradient(to right, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.30) 45%, rgba(0,0,0,0.0) 75%)",
+    },
+
+    contentWrap: {
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        alignItems: "center",
+    },
+
+    content: {
+        color: "#fff",
+        maxWidth: 460,
+    },
+
+    badge: {
+        fontSize: 11,
+        fontWeight: 700,
+        letterSpacing: "2.5px",
+        textTransform: "uppercase",
+        color: "#c8e05a",
+        marginBottom: 12,
+    },
+    title: {
+        fontSize: "clamp(26px, 3.2vw, 48px)",
+        fontWeight: 700,
+        lineHeight: 1.1,
+        margin: "0 0 12px",
+        fontFamily: "Georgia, serif",
+    },
+    desc: {
+        fontSize: "clamp(12px, 1.1vw, 14px)",
+        lineHeight: 1.6,
+        color: "rgba(255,255,255,0.88)",
+        margin: "0 0 24px",
+    },
+    btns: {
+        display: "flex",
+        gap: 12,
+        flexWrap: "wrap",
+    },
+    btnW: {
+        background: "#fff",
+        color: "#1a1a1a",
+        border: "none",
+        borderRadius: 4,
+        padding: "11px 24px",
+        fontSize: 13,
+        fontWeight: 600,
+        cursor: "pointer",
+    },
+    btnO: {
+        background: "transparent",
+        color: "#fff",
+        border: "2px solid #fff",
+        borderRadius: 4,
+        padding: "11px 24px",
+        fontSize: 13,
+        fontWeight: 600,
+        cursor: "pointer",
+    },
+
+    arrows: {
+        position: "absolute",
+        right: 16,
+        top: "50%",
+        transform: "translateY(-50%)",
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+    },
+    arrow: {
+        width: 36,
+        height: 36,
+        background: "rgba(255,255,255,0.18)",
+        border: "1px solid rgba(255,255,255,0.4)",
+        borderRadius: "50%",
+        color: "#fff",
+        fontSize: 20,
+        cursor: "pointer",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+    },
+
+    bar: {
+        background: "#6ab023",
+    },
+    barItem: {
+        display: "flex",
+        alignItems: "center",
+        gap: 14,
+        flex: 1,
+        padding: "18px 0",
+        paddingRight: 32,
+    },
+    barIcon: {
+        flexShrink: 0,
+        width: 42,
+        height: 42,
+        background: "rgba(255,255,255,0.18)",
+        borderRadius: 8,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 20,
+    },
+    barLabel: {
+        fontSize: 14,
+        fontWeight: 700,
+        color: "#fff",
+        margin: "0 0 2px",
+    },
+    barSub: {
+        fontSize: 12,
+        color: "rgba(255,255,255,0.85)",
+        margin: 0,
+    },
 }

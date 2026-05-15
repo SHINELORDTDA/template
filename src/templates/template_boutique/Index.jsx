@@ -3,13 +3,13 @@ import Hero from './components/Hero'
 import Menu from './components/Menu'
 import Footer from './components/Footer'
 
-import { mockRestaurant1 } from '../../data/mockData'
+import { mockBoutique } from '../../data/mockData'
 
 function Index({ data }) {
-    const d = data || mockRestaurant1
+    const d = data || mockBoutique
 
     return (
-        <div>
+        <div style={{ fontFamily: 'system-ui, -apple-system, sans-serif', background: '#fafaf8' }}>
             <Header data={d} />
             <Hero data={d} />
             <Menu data={d} />
